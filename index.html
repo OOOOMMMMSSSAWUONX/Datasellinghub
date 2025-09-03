@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Selling Hub 📊</title>
+  <style>
+    body {
+      margin:0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: #fff;
+      text-align:center;
+    }
+    .lightning {
+      font-size: 30px;
+      font-weight:bold;
+      color: #0ff;
+      margin-top: 40px;
+      animation: flash 1s infinite;
+      text-shadow:0 0 20px #0ff;
+    }
+    @keyframes flash {
+      0%, 100% { color:#0ff; }
+      50% { color:#ff0; }
+    }
+    .btn {
+      background: linear-gradient(45deg, #0ff, #0f0);
+      color:#000;
+      padding:14px 24px;
+      border:none;
+      cursor:pointer;
+      margin-top:25px;
+      font-size:16px;
+      font-weight:bold;
+      border-radius:8px;
+      box-shadow:0 0 15px #0ff;
+    }
+    .btn:hover {
+      background: linear-gradient(45deg, #ff0, #0f0);
+    }
+    .hidden { display:none; }
+    .price { font-size:20px; margin-top:10px; color:#FFD700; font-weight:bold; }
+    .online { margin-top:20px; font-size:16px; color:#0f0; }
+    .marquee {
+      margin-top:30px;
+      background:rgba(0,0,0,0.6);
+      padding:12px;
+      overflow:hidden;
+      white-space:nowrap;
+      border:1px solid #0ff;
+      border-radius:8px;
+    }
+    .marquee span {
+      display:inline-block;
+      padding-left:100%;
+      animation: scroll 18s linear infinite;
+      font-size:16px;
+      color:#0ff;
+      text-shadow:0 0 10px #0ff;
+    }
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+  </style>
+</head>
+<body>
+  <div id="entry">
+    <div class="lightning">⚡ Welcome to Data Selling Hub 📊 ⚡</div>
+    <button class="btn" onclick="showPayment()">Start</button>
+  </div>
+
+  <div id="payment" class="hidden">
+    <h2>Payment Page</h2>
+    <p class="price">💰 Price: ₹49 Only</p>
+    <p>UPI ID: <b>6005099281@MBK</b></p>
+    <img src="qr.png" alt="QR Code" width="180"><br>
+    <input type="text" id="utr" placeholder="Enter UTR number"><br><br>
+    <button class="btn" onclick="verifyPayment()">Submit</button>
+    <p id="payStatus" style="margin-top:15px; color:red;">Payment Not Received</p>
+  </div>
+
+  <div id="download" class="hidden">
+    <h2>Download Area</h2>
+    <p style="color:lime;">Payment Verified Successfully!</p>
+    <a href="#" class="btn">Download APK</a>
+  </div>
+
+  <div class="online">👤 Users Online: 30,000+</div>
+
+  <div class="marquee">
+    <span>
+      ✅ User X withdrew ₹2000 | ✅ User Y withdrew ₹500 | ✅ User Z withdrew ₹4000 | ✅ User A withdrew ₹1000 | ✅ User B withdrew ₹1500 | ✅ User C withdrew ₹3000
+    </span>
+  </div>
+
+  <div class="service" style="margin-top:30px;">
+    <a href="https://wa.me/916005099281" class="btn">Customer Service</a>
+  </div>
+
+  <script>
+    function showPayment(){
+      document.getElementById('entry').style.display='none';
+      document.getElementById('payment').style.display='block';
+    }
+    function verifyPayment(){
+      var utr = document.getElementById('utr').value;
+      if(utr.length > 4){
+        document.getElementById('payStatus').innerHTML = 'Payment Verified';
+        document.getElementById('payStatus').style.color = 'lime';
+        document.getElementById('payment').style.display='none';
+        document.getElementById('download').style.display='block';
+      } else {
+        alert("⚠️ Please enter valid UTR");
+      }
+    }
+  </script>
+</body>
+</html>
